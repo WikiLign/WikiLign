@@ -150,6 +150,4 @@ python -m pipeline.run thresholding -- \
   --cutoff-scope relation
 ```
 
-Cutoff on labeled JSONL does not need models or the LLM server. The released file is [`data/wd2wk.zip`](data/wd2wk.zip).
-
 Citation: please cite the WikiLign paper when available.
