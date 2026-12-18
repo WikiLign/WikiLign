@@ -9,7 +9,7 @@ WikiLign aligns Wikidata facts and their qualifiers (time, location, quantity) w
 | License | Code [MIT](LICENSE-CODE) · Data [CC BY 4.0](LICENSE-DATA) |
 | Format | JSONL |
 | Download | [`data/wd2wk.zip`](data/wd2wk.zip) |
-| Also at | [Hugging Face](https://huggingface.co/datasets/WikiLign/resource) (same zip) |
+| Also at | [Hugging Face](https://huggingface.co/datasets/WikiLign/resource) |
 
 ## Layout
 
@@ -27,17 +27,17 @@ configs/config.yml
 
 ## Resource
 
-[`data/wd2wk.zip`](data/wd2wk.zip) is the released resource: the raw pipeline output merged into one `wd2wk.jsonl` and zipped. `data_type` marks text, table, and infobox. Hugging Face stores that same zip, not a second dataset: [WikiLign/resource](https://huggingface.co/datasets/WikiLign/resource).
+[`data/wd2wk.zip`](data/wd2wk.zip) is the released resource: the raw pipeline output merged into one `wd2wk.jsonl` and zipped. `data_type` marks text, table, and infobox. 
 
 ## Reproducing the pipeline
 
-`input/` and `intermediate-data/` are for rerunning the pipeline. They are not the released resource.
+`input/` and `intermediate-data/` are for reproducing the pipeline. 
 
 | Local path | Role |
 |--|--|
 | `input/` | Frames, predicate lists, and the entity-alias pickle. [WikiLign/input](https://huggingface.co/datasets/WikiLign/input) |
 | `intermediate-data/` | Scores, phrase-match cache, and thresholding work written by a run |
-| `data/` | Raw pipeline output, before it is merged into `wd2wk.zip` |
+| `data/` | Raw pipeline output |
 
 Place [WikiLign/input](https://huggingface.co/datasets/WikiLign/input) in `input/` before Matching. 
 
