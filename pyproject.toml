@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wikilign"
+version = "0.1.0"
+description = "WikiLign: Wikidata–Wikipedia alignment resource and reproduction pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "PyYAML>=6.0",
+  "numpy>=1.24",
+  "rank-bm25>=0.2.2",
+  "transformers>=4.40.0",
+  "sentence-transformers>=3.0.0",
+  "huggingface_hub>=0.23.0",
+  "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+include = ["pipeline*"]

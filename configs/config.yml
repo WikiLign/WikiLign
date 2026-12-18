@@ -1,0 +1,51 @@
+# WikiLign runtime knobs. Paths are relative to WIKILIGN_ROOT (or paths.project_directory).
+# Default hardware: at least two NVIDIA GPUs (encoder on cuda:0 and cuda:1).
+
+paths:
+  project_directory: "."
+
+run:
+  model_name: "bge-small-en-v1.5"  # snapshot in models/bge-small-en-v1.5/
+  linearize_type: "po"
+
+devices:
+  # Default experiment: ≥2 GPUs. Encoder pool uses both cards.
+  hf_device: "cuda:0"
+  st_primary_device: "cuda:0"
+  st_multiprocess_devices:
+    - "cuda:0"
+    - "cuda:1"
+
+encoding:
+  encode_batch_size: 2048
+  encode_chunk_size: 20000
+
+retrieval:
+  wikipedia_search_top_k: 100
+
+phrase_match:
+  contextualized: false
+  semantic_threshold: 0.8
+  entity_alias_main_enabled: true
+  entity_alias_qualifier_enabled: true
+  entity_alias_max: 5
+  window_encode_batch_size: 2048
+
+pipeline:
+  random_seed: 42
+  max_wikidata_frames_per_predicate: 50000  # 0 = no cap
+  alignments_top_k_per_wd_frame: 1
+
+# Judge: prefer env LLM_API_KEY / LLM_BASE_URL (see lmdeploy/README.md). Do not commit secrets.
+llm_annotation:
+  annotation_model: "Qwen3-14B"
+  llm_api_key: ""
+  llm_base_url: ""  # e.g. http://127.0.0.1:23333/v1
+  # Dual-GPU Qwen (default serve: bash lmdeploy/run_lmdeploy_dual.sh):
+  llm_base_urls:
+    - "http://127.0.0.1:23333/v1"
+    - "http://127.0.0.1:23334/v1"
+
+thresholding:
+  threshold: 0.8
+  cutoff_scope: relation

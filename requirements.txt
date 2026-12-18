@@ -1,0 +1,12 @@
+# Minimal dependencies for WikiLign pipeline + browser
+# Encoder / GPU stack: install a CUDA build of torch matching your platform.
+
+PyYAML>=6.0
+numpy>=1.24
+rank-bm25>=0.2.2
+transformers>=4.40.0
+sentence-transformers>=3.0.0
+huggingface_hub>=0.23.0
+tqdm>=4.66.0
+openai>=1.40.0
+# Install torch first (see README): torch==2.6.0+cu118 from https://download.pytorch.org/whl/cu118
