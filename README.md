@@ -8,18 +8,17 @@ WikiLign aligns Wikidata facts and their qualifiers (time, location, quantity) w
 |--|--|
 | License | Code [MIT](LICENSE-CODE) · Data [CC BY 4.0](LICENSE-DATA) |
 | Format | JSONL |
-| Download | [WikiLign2026 `data/`](https://github.com/WikiLign/WikiLign2026/tree/main/data) |
-| HuggingFace | [WikiLign/data](https://huggingface.co/datasets/WikiLign/data) |
+| Download | [WikiLign/resource](https://huggingface.co/datasets/WikiLign/resource) |
 
 ## Layout
 
 ```text
 input/              WD/WK frames, predicate lists, entity alias
 intermediate-data/  scoring, phrase-match cache, thresholding work, LLM pair cache
-data/               published JSONL and reports
+data/               LLM thresholding results
 models/             empty; download bge-small-en-v1.5 and optionally Qwen3-14B
 lmdeploy/           optional local Qwen3-14B HTTP server
-pipeline/           runtime code
+pipeline/           Matching, Scoring, Thresholding
 configs/config.yml
 ```
 
