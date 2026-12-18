@@ -26,7 +26,7 @@ configs/config.yml
 
 ## Download (Hugging Face)
 
-Code stays in git. Corpora, pipeline outputs, and the merged release are only on Hugging Face. Download `WikiLign/input` into `input/` and `WikiLign/data` into `data/`. Each dataset root is that directory: there is no extra folder of the same name inside the repo.
+Corpora, pipeline outputs, and the merged release are on Hugging Face. Please download `WikiLign/input` into `input/` and `WikiLign/data` into `data/`. 
 
 | Local path | Dataset | Comment | Paths inside the dataset |
 |--|--|--|--|
@@ -35,12 +35,12 @@ Code stays in git. Corpora, pipeline outputs, and the merged release are only on
 
 `input/` is what Matching reads: Wikidata and Wikipedia frames, predicate lists, and the entity-alias pickle. `data/` is the published result after Thresholding (`preview/` and `deepest-copy/`, default cutoff per relation at \(T=0.8\)). [WikiLign/resource](https://huggingface.co/datasets/WikiLign/resource) is that result merged into one JSONL per Wikipedia modality (`wd2wk_text.jsonl`, `wd2wk_table.jsonl`, `wd2wk_infobox.jsonl` at the dataset root). It has no directory in this repo.
 
-`intermediate-data/` is written by Matching, Scoring, and Thresholding. It is not a separate download.
+`intermediate-data/` is for storing the intermediate data from Matching, Scoring, and Thresholding. 
 
-## Hosted demo
+## We host the demo for WikiLign
 [WikiLign/WikiLign](https://wikilign-wikilign.hf.space/).
 
-## Two environments
+## There are two virtual environments for reproducing WikiLign
 
 Need **two NVIDIA GPUs**. Matching / Scoring use `cuda:0` and `cuda:1`. Serve Qwen only after Matching (two replicas, TP=1, one GPU each).
 
