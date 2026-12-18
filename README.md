@@ -8,14 +8,15 @@ WikiLign aligns Wikidata facts and their qualifiers (time, location, quantity) w
 |--|--|
 | License | Code [MIT](LICENSE-CODE) · Data [CC BY 4.0](LICENSE-DATA) |
 | Format | JSONL |
-| Download | [WikiLign/resource](https://huggingface.co/datasets/WikiLign/resource) |
+| Download | [`data/wd2wk.zip`](data/wd2wk.zip) |
+| Also at | [Hugging Face](https://huggingface.co/datasets/WikiLign/resource) (same zip) |
 
 ## Layout
 
 ```text
 input/              WD/WK frames, predicate lists, entity alias
 intermediate-data/  Scoring, phrase-match cache, thresholding work, LLM pair cache
-data/               LLM thresholding results
+data/               raw pipeline output
 models/             Please download bge-small-en-v1.5 and Qwen3-14B from Hugging Face
 lmdeploy/           Deploy local Qwen3-14B HTTP server
 pipeline/           Matching, Scoring, Thresholding
@@ -24,18 +25,21 @@ configs/config.yml
 
 [input/frame/README.md](input/frame/README.md) · [input/relation/README.md](input/relation/README.md) · [input/alias/README.md](input/alias/README.md) · [intermediate-data/README.md](intermediate-data/README.md) · [data/README.md](data/README.md) · [models/README.md](models/README.md) · [lmdeploy/README.md](lmdeploy/README.md)
 
-## Download (Hugging Face)
+## Resource
 
-Pipeline inputs, outputs, and the released WikiLign resource are on Hugging Face. Please download `WikiLign/input` into `input/` for reproducing. 
+[`data/wd2wk.zip`](data/wd2wk.zip) is the released resource: the raw pipeline output merged into one `wd2wk.jsonl` and zipped. `data_type` marks text, table, and infobox. Hugging Face stores that same zip, not a second dataset: [WikiLign/resource](https://huggingface.co/datasets/WikiLign/resource).
 
-| Local path | Dataset | Comment | Paths inside the dataset |
-|--|--|--|--|
-| `input/` | [WikiLign/input](https://huggingface.co/datasets/WikiLign/input) | source corpora | `frame/`, `relation/`, `alias/` |
-| `data/` | [WikiLign/data](https://huggingface.co/datasets/WikiLign/data) | alignment output
+## Reproducing the pipeline
 
-`input/` is what Matching reads: Wikidata and Wikipedia frames, predicate lists, and the entity-alias pickle. `data/` is the published result after Thresholding (`preview/` and `deepest-copy/`, default cutoff per relation at \(T=0.8\)). [WikiLign/resource](https://huggingface.co/datasets/WikiLign/resource) is that result merged into one JSONL per Wikipedia modality (`wd2wk_text.jsonl`, `wd2wk_table.jsonl`, `wd2wk_infobox.jsonl` at the dataset root). It has no directory in this repo.
+`input/` and `intermediate-data/` are for rerunning the pipeline. They are not the released resource.
 
-`intermediate-data/` is for storing the intermediate data from Matching, Scoring, and Thresholding. 
+| Local path | Role |
+|--|--|
+| `input/` | Frames, predicate lists, and the entity-alias pickle. [WikiLign/input](https://huggingface.co/datasets/WikiLign/input) |
+| `intermediate-data/` | Scores, phrase-match cache, and thresholding work written by a run |
+| `data/` | Raw pipeline output, before it is merged into `wd2wk.zip` |
+
+Place [WikiLign/input](https://huggingface.co/datasets/WikiLign/input) in `input/` before Matching. 
 
 ## We host the demo for WikiLign
 [WikiLign/WikiLign](https://wikilign-wikilign.hf.space/).
@@ -117,6 +121,6 @@ python -m pipeline.run thresholding -- \
   --cutoff-scope relation
 ```
 
-Cutoff on labeled JSONL in `data/` does not need models or the LLM server.
+Cutoff on labeled JSONL does not need models or the LLM server. The released file is [`data/wd2wk.zip`](data/wd2wk.zip).
 
 Citation: please cite the WikiLign paper when available.

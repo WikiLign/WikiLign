@@ -26,7 +26,7 @@ python -m pipeline.run match-and-score \
   --thresholding
 ```
 
-`--predicate` writes a cell-local `wd2wk_*.jsonl` under `intermediate-data/alignment/` (Thresholding input). `data/preview/` is display-only and is not written by the pipeline.
+`--predicate` writes a cell-local `wd2wk_*.jsonl` under `intermediate-data/alignment/` (Thresholding input). The released dataset is [`data/wd2wk.zip`](../../data/wd2wk.zip), not this cell file.
 
 ## Standalone Thresholding (needs LLM)
 

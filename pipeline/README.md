@@ -12,6 +12,6 @@ pipeline/
   orchestrator.py
 ```
 
-See the repo [README.md](../README.md) (section *Download `input/` and `data/`*).
+See the repo [README.md](../README.md) (section *Resource*).
 
 See also [thresholding/README.md](thresholding/README.md).
