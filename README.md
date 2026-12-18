@@ -14,10 +14,10 @@ WikiLign aligns Wikidata facts and their qualifiers (time, location, quantity) w
 
 ```text
 input/              WD/WK frames, predicate lists, entity alias
-intermediate-data/  scoring, phrase-match cache, thresholding work, LLM pair cache
+intermediate-data/  Scoring, phrase-match cache, thresholding work, LLM pair cache
 data/               LLM thresholding results
-models/             empty; download bge-small-en-v1.5 and optionally Qwen3-14B
-lmdeploy/           optional local Qwen3-14B HTTP server
+models/             Please download bge-small-en-v1.5 and Qwen3-14B from Hugging Face
+lmdeploy/           Deploy local Qwen3-14B HTTP server
 pipeline/           Matching, Scoring, Thresholding
 configs/config.yml
 ```
