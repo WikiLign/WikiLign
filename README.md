@@ -13,7 +13,8 @@ WikiLign aligns Wikidata facts and their qualifiers (time, location, quantity) w
 
 ## Resource
 
-[`data/wd2wk.zip`](data/wd2wk.zip) is the released resource: the raw pipeline output merged into one `wd2wk.jsonl` and zipped. The same zip is also stored on Hugging Face: [WikiLign/resource](https://huggingface.co/datasets/WikiLign/resource).
+[`data/wd2wk.zip`](data/wd2wk.zip) is the released resource: the raw pipeline output merged into one `wd2wk.jsonl` and zipped. The same zip is also stored on Hugging Face: [WikiLign/resource](https://huggingface.co/datasets/WikiLign/resource). We host the [demo](https://wikilign-wikilign.hf.space/) for visualizing the alignments.
+
 
 After decompressing, the file is `wd2wk.jsonl`: the complete alignments, one JSONL. It is the full text, table, and infobox files concatenated in that order.
 
@@ -71,9 +72,6 @@ configs/config.yml
 | `data/` | Raw pipeline output |
 
 Place [WikiLign/input](https://huggingface.co/datasets/WikiLign/input) in `input/` before Matching. 
-
-## We host the demo for WikiLign
-[WikiLign/WikiLign](https://wikilign-wikilign.hf.space/).
 
 ## There are two virtual environments for reproducing WikiLign
 
