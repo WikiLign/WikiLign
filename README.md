@@ -8,6 +8,8 @@ WikiLign aligns Wikidata facts and their qualifiers (time, location, quantity) w
 |--|--|
 | License | Code [MIT](LICENSE-CODE) · Data [CC BY 4.0](LICENSE-DATA) |
 | Format | JSONL |
+| Download | [WikiLign2026 `data/`](https://github.com/WikiLign/WikiLign2026/tree/main/data) |
+| HuggingFace | [WikiLign/data](https://huggingface.co/datasets/WikiLign/data) |
 
 ## Layout
 
@@ -27,13 +29,12 @@ configs/config.yml
 
 Code stays in git. Corpora, pipeline outputs, and the merged release are only on Hugging Face. Download `WikiLign/input` into `input/` and `WikiLign/data` into `data/`. Each dataset root is that directory: there is no extra folder of the same name inside the repo.
 
-| Local path | Dataset | Paths inside the dataset |
-|--|--|--|
-| `input/` | [WikiLign/input](https://huggingface.co/datasets/WikiLign/input) | `frame/`, `relation/`, `alias/` |
-| `data/` | [WikiLign/data](https://huggingface.co/datasets/WikiLign/data) | `preview/`, `deepest-copy/` |
-| — | [WikiLign/resource](https://huggingface.co/datasets/WikiLign/resource) | `wd2wk_{text,table,infobox}.jsonl` at the repo root |
+| Local path | Dataset | Comment | Paths inside the dataset |
+|--|--|--|--|
+| `input/` | [WikiLign/input](https://huggingface.co/datasets/WikiLign/input) | source corpora | `frame/`, `relation/`, `alias/` |
+| `data/` | [WikiLign/data](https://huggingface.co/datasets/WikiLign/data) | alignment output | `preview/`, `deepest-copy/` |
 
-`input/` is the Matching input: Wikidata and Wikipedia frames, predicate lists, and the entity-alias pickle. `data/` is what the pipeline writes after Thresholding (`preview/` and `deepest-copy/`, default cutoff per relation at \(T=0.8\)). [WikiLign/resource](https://huggingface.co/datasets/WikiLign/resource) is the merged release, one JSONL per Wikipedia modality. It is not produced as its own directory by the pipeline, and it is not the deepest-threshold subset.
+`input/` is what Matching reads: Wikidata and Wikipedia frames, predicate lists, and the entity-alias pickle. `data/` is the published result after Thresholding (`preview/` and `deepest-copy/`, default cutoff per relation at \(T=0.8\)). [WikiLign/resource](https://huggingface.co/datasets/WikiLign/resource) is that result merged into one JSONL per Wikipedia modality (`wd2wk_text.jsonl`, `wd2wk_table.jsonl`, `wd2wk_infobox.jsonl` at the dataset root). It has no directory in this repo.
 
 `intermediate-data/` is written by Matching, Scoring, and Thresholding. It is not a separate download.
 
