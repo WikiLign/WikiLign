@@ -26,12 +26,12 @@ configs/config.yml
 
 ## Download (Hugging Face)
 
-Corpora, pipeline outputs, and the merged release are on Hugging Face. Please download `WikiLign/input` into `input/` and `WikiLign/data` into `data/`. 
+Pipeline inputs, outputs, and the released WikiLign resource are on Hugging Face. Please download `WikiLign/input` into `input/` for reproducing. 
 
 | Local path | Dataset | Comment | Paths inside the dataset |
 |--|--|--|--|
 | `input/` | [WikiLign/input](https://huggingface.co/datasets/WikiLign/input) | source corpora | `frame/`, `relation/`, `alias/` |
-| `data/` | [WikiLign/data](https://huggingface.co/datasets/WikiLign/data) | alignment output | `preview/`, `deepest-copy/` |
+| `data/` | [WikiLign/data](https://huggingface.co/datasets/WikiLign/data) | alignment output
 
 `input/` is what Matching reads: Wikidata and Wikipedia frames, predicate lists, and the entity-alias pickle. `data/` is the published result after Thresholding (`preview/` and `deepest-copy/`, default cutoff per relation at \(T=0.8\)). [WikiLign/resource](https://huggingface.co/datasets/WikiLign/resource) is that result merged into one JSONL per Wikipedia modality (`wd2wk_text.jsonl`, `wd2wk_table.jsonl`, `wd2wk_infobox.jsonl` at the dataset root). It has no directory in this repo.
 

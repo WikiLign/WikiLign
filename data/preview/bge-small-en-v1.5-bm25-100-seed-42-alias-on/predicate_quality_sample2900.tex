@@ -1,0 +1,54 @@
+% Per-predicate accuracy on the 2,900-pair manual sample (100 per predicate).
+% Gemma vs Manual; disagreements from manual_label/20261125/disagreements.jsonl.
+% Requires booktabs.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Per-predicate accuracy on the $2{,}900$-pair sample (100 pairs each).
+Manual is the human label; Gemma is Gemma~4-31B on the same pairs.
+\#Disagree counts pairs where the two labels differ (Manual~N / Gemma~P and Manual~P / Gemma~N).
+Rows are sorted by Manual accuracy (lowest first).}
+\label{tab:predicate-quality}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l r cc r r@{}}
+\toprule
+\textbf{Predicate} & \textbf{\#Pairs} & \textbf{Gemma} & \textbf{Manual} & \textbf{\#Disagree} & \textbf{N$/\!$P} \\
+\midrule
+instance of & 100 & 0.900 & 0.500 & 40 & 40/0 \\
+country & 100 & 0.690 & 0.550 & 20 & 17/3 \\
+country for sport & 100 & 0.840 & 0.680 & 20 & 18/2 \\
+personal best & 100 & 0.740 & 0.680 & 26 & 16/10 \\
+sport & 100 & 0.980 & 0.740 & 28 & 26/2 \\
+head coach & 100 & 0.840 & 0.750 & 11 & 10/1 \\
+inception & 100 & 0.890 & 0.750 & 16 & 15/1 \\
+participant in & 100 & 0.800 & 0.780 & 20 & 11/9 \\
+point in time & 100 & 0.940 & 0.820 & 14 & 13/1 \\
+sports discipline competed in & 100 & 0.940 & 0.820 & 14 & 13/1 \\
+start time & 100 & 0.880 & 0.830 & 5 & 5/0 \\
+competition won & 100 & 0.870 & 0.840 & 5 & 4/1 \\
+participating team & 100 & 0.840 & 0.840 & 4 & 2/2 \\
+league or competition & 100 & 0.860 & 0.850 & 17 & 9/8 \\
+trained by & 100 & 0.900 & 0.860 & 8 & 6/2 \\
+residence & 100 & 0.780 & 0.870 & 13 & 2/11 \\
+end time & 100 & 0.890 & 0.890 & 2 & 1/1 \\
+home venue & 100 & 0.930 & 0.890 & 6 & 5/1 \\
+ranking & 100 & 0.920 & 0.890 & 5 & 4/1 \\
+winner & 100 & 0.940 & 0.890 & 5 & 5/0 \\
+educated at & 100 & 0.910 & 0.900 & 3 & 2/1 \\
+member of sports team & 100 & 0.900 & 0.900 & 6 & 3/3 \\
+award received & 100 & 0.860 & 0.930 & 11 & 2/9 \\
+mass & 100 & 0.900 & 0.930 & 5 & 1/4 \\
+location & 100 & 0.980 & 0.940 & 4 & 4/0 \\
+place of birth & 100 & 0.960 & 0.960 & 2 & 1/1 \\
+date of birth & 100 & 0.950 & 0.980 & 3 & 0/3 \\
+height & 100 & 0.980 & 0.980 & 0 & 0/0 \\
+position played on team / speciality & 100 & 0.970 & 0.980 & 3 & 1/2 \\
+\midrule
+\textbf{All} & 2900 & 0.889 & 0.835 & 316 & 236/80 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% N/P = Manual N & Gemma P / Manual P & Gemma N.
+% Total disagreements=316; event text/table subset recheck file has 97.
