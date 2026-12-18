@@ -11,6 +11,41 @@ WikiLign aligns Wikidata facts and their qualifiers (time, location, quantity) w
 | Download | [`data/wd2wk.zip`](data/wd2wk.zip) |
 | Also at | [Hugging Face](https://huggingface.co/datasets/WikiLign/resource) |
 
+## Resource
+
+[`data/wd2wk.zip`](data/wd2wk.zip) is the released resource: the raw pipeline output merged into one `wd2wk.jsonl` and zipped. The same zip is also stored on Hugging Face: [WikiLign/resource](https://huggingface.co/datasets/WikiLign/resource).
+
+After decompressing, the file is `wd2wk.jsonl`: the complete alignments, one JSONL. It is the full text, table, and infobox files concatenated in that order.
+
+| Part | Rows |
+|--|--|
+| text | 249,679 |
+| table | 56,609 |
+| infobox | 286,056 |
+| `wd2wk.jsonl` | 592,344 |
+
+`data_type` is `text`, `table`, or `infobox`, and is the only field added by the merge. Of the 592,344 rows, 34,981 have a non-empty `wikidata_frame_qualifier_included`. Rows are the per-relation deepest cutoff at \(T=0.8\) (player, team, and event), not a global `score ≥ 0.8` filter.
+
+| Field | Meaning |
+|--|--|
+| `data_type` | Wikipedia modality: `text`, `table`, or `infobox` |
+| `subject_category` | `player`, `team`, or `event` |
+| `relation` | Wikidata predicate |
+| `wikidata_frame_id` | Wikidata frame id |
+| `wikipedia_frame_id` | Wikipedia frame id |
+| `wikidata_frame_linearized` | Wikidata fact after qualifier removal |
+| `wikidata_frame_linearized_original_spo` | Wikidata fact with every qualifier kept |
+| `wikipedia_frame_linearized` | Matched Wikipedia frame |
+| `wikidata_frame_qualifier_included` | Qualifiers kept on the aligned fact |
+| `wikidata_frame_qualifier_excluded` | Qualifiers left out before alignment |
+| `wikidata_frame_qualifier_removed` | Qualifiers removed while aligning |
+| `score` | Alignment score |
+| `slot_alignments` | Per-slot phrase match |
+| `llm_label` | Judge label, `P` or `N` |
+| `llm_include` | Slots the judge kept |
+| `llm_exclude` | Slots the judge rejected |
+| `llm_reason` | Judge note |
+
 ## Layout
 
 ```text
@@ -24,10 +59,6 @@ configs/config.yml
 ```
 
 [input/frame/README.md](input/frame/README.md) · [input/relation/README.md](input/relation/README.md) · [input/alias/README.md](input/alias/README.md) · [intermediate-data/README.md](intermediate-data/README.md) · [data/README.md](data/README.md) · [models/README.md](models/README.md) · [lmdeploy/README.md](lmdeploy/README.md)
-
-## Resource
-
-[`data/wd2wk.zip`](data/wd2wk.zip) is the released resource: the raw pipeline output merged into one `wd2wk.jsonl` and zipped. `data_type` marks text, table, and infobox. 
 
 ## Reproducing the pipeline
 
